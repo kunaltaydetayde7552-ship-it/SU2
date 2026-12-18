@@ -605,6 +605,11 @@ public:
   bool GetConvergenceInterrupted() const {return convergenceInterrupted;}
 
   /*!
+   * \brief Install the SIGTERM handler with persistent semantics (no reset on delivery).
+   */
+  static void InstallSignalHandler();
+
+  /*!
    * \brief Set the value of the convergence flag.
    * \param[in] conv - New value of the convergence flag.
    */

@@ -150,6 +150,9 @@ CDriverBase(confFile, val_nZone, MPICommunicator), StopCalc(false), fsi(false), 
     }
   }
 
+  /*--- The ParMETIS/METIS partitioning restores the SIGTERM handler with one-shot semantics: install it again. ---*/
+  COutput::InstallSignalHandler();
+
   /*--- Before we proceed with the zone loop we have to compute the wall distances.
      * This computation depends on all zones at once. ---*/
   if (rank == MASTER_NODE)

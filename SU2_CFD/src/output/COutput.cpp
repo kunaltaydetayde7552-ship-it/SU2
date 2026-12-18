@@ -27,6 +27,9 @@
 
 #include <iostream>
 #include <csignal>
+#ifndef _WIN32
+#include <signal.h>
+#endif
 
 #include "../../../Common/include/geometry/CGeometry.hpp"
 #include "../../include/solvers/CSolver.hpp"
@@ -58,6 +61,18 @@ void signalHandler(int signum) {
    std::cout << "Interrupt signal (" << signum << ") received, saving files and exiting.\n";
    STOP = 1;
 }
+}
+
+void COutput::InstallSignalHandler() {
+#ifdef _WIN32
+  signal(SIGTERM, signalHandler);
+#else
+  struct sigaction action{};
+  sigemptyset(&action.sa_mask);
+  action.sa_handler = signalHandler;
+  action.sa_flags = SA_RESTART;
+  sigaction(SIGTERM, &action, nullptr);
+#endif
 }
 
 COutput::COutput(const CConfig *config, unsigned short ndim, bool fem_output):
@@ -174,7 +189,7 @@ COutput::COutput(const CConfig *config, unsigned short ndim, bool fem_output):
 
   /*--- Setup a signal handler for SIGTERM. ---*/
 
-  signal(SIGTERM, signalHandler);
+  InstallSignalHandler();
 }
 
 COutput::~COutput() {
