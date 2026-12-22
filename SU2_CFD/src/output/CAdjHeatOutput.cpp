@@ -145,7 +145,7 @@ void CAdjHeatOutput::LoadHistoryData(CConfig *config, CGeometry *geometry, CSolv
   SetHistoryOutputValue("LINSOL_ITER", adjheat_solver->GetIterLinSolver());
   SetHistoryOutputValue("LINSOL_RESIDUAL", log10(adjheat_solver->GetResLinSolver()));
 
-  if (config->GetDeform_Mesh()) {
+  if (config->GetDeform_Mesh() && solver[MESH_SOL] != nullptr) {
     SetHistoryOutputValue("DEFORM_ITER", solver[MESH_SOL]->System.GetIterations());
     SetHistoryOutputValue("DEFORM_RESIDUAL", log10(solver[MESH_SOL]->System.GetResidual()));
   }

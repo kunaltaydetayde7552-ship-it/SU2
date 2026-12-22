@@ -218,7 +218,7 @@ void CAdjFlowCompOutput::LoadHistoryData(CConfig *config, CGeometry *geometry, C
   SetHistoryOutputValue("LINSOL_ITER", adjflow_solver->GetIterLinSolver());
   SetHistoryOutputValue("LINSOL_RESIDUAL", log10(adjflow_solver->GetResLinSolver()));
 
-  if (config->GetDeform_Mesh()) {
+  if (config->GetDeform_Mesh() && mesh_solver != nullptr) {
     SetHistoryOutputValue("DEFORM_ITER", mesh_solver->System.GetIterations());
     SetHistoryOutputValue("DEFORM_RESIDUAL", log10(mesh_solver->System.GetResidual()));
   }
